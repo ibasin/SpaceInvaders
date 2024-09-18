@@ -1,21 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://b66d7mmxkf1j1"]
+[gd_scene load_steps=2 format=3 uid="uid://b66d7mmxkf1j1"]
 
-[ext_resource type="Texture2D" uid="uid://yrfjbxhyjgm1" path="res://player.png" id="1_tbaau"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_clcqq"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_tbaau")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://beyoyx31gfkdm" path="res://player.tscn" id="1_kf01k"]
 
 [node name="Main" type="Node"]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(578, 577)
-scale = Vector2(0.2, 0.2)
-sprite_frames = SubResource("SpriteFrames_clcqq")
+[node name="Player" parent="." instance=ExtResource("1_kf01k")]
