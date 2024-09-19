@@ -26,7 +26,6 @@ public partial class Missile : Area2D
     public void Start(Vector2 position)
     {
         Position = position;
-        Show();
     }
     #endregion
 }

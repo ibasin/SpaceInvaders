@@ -18,16 +18,16 @@ public partial class Player : Area2D
 		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 500;
         if (Input.IsActionJustPressed("Shoot"))
         {
-            var missileScene = MissileScene.Instantiate<Missile>();
+            var missile = MissileScene.Instantiate<Missile>();
 
             var playerSprite = GetNode<Sprite2D>("Sprite2D");
             var playerSize = playerSprite.Texture.GetSize() * playerSprite.Transform.Scale;
 
-            var missileSprite = missileScene.GetNode<Sprite2D>("Sprite2D");
+            var missileSprite = missile.GetNode<Sprite2D>("Sprite2D");
             var missileSize = missileSprite.Texture.GetSize() * missileSprite.Transform.Scale;
 
-            missileScene.Position = new Vector2(Position.X, Position.Y - playerSize.Y / 2 - missileSize.Y / 2);
-            AddSibling(missileScene);
+            missile.Start(new Vector2(Position.X, Position.Y - playerSize.Y / 2 - missileSize.Y / 2));
+            AddSibling(missile);
         }
 
         Position += velocity * (float)delta;
