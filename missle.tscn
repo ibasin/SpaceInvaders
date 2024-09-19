@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpmwfb2xswd2s"]
+
+[ext_resource type="Texture2D" uid="uid://dao0xyvm5jjjd" path="res://missle.png" id="1_fbjpt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjgbs"]
+size = Vector2(9, 52.5)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(606, 391)
+scale = Vector2(0.014, 0.014)
+texture = ExtResource("1_fbjpt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(606.5, 389.25)
+shape = SubResource("RectangleShape2D_hjgbs")
