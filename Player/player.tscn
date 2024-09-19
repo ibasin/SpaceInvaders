@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://beyoyx31gfkdm"]
 
-[ext_resource type="Texture2D" uid="uid://yrfjbxhyjgm1" path="res://player.png" id="1_lip5h"]
+[ext_resource type="Texture2D" uid="uid://yrfjbxhyjgm1" path="res://Player/player.png" id="1_lip5h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xglur"]
 size = Vector2(64, 72)

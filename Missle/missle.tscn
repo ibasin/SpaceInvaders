@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bpmwfb2xswd2s"]
 
-[ext_resource type="Texture2D" uid="uid://dao0xyvm5jjjd" path="res://missle.png" id="1_fbjpt"]
+[ext_resource type="Texture2D" uid="uid://dao0xyvm5jjjd" path="res://Missle/missle.png" id="1_fbjpt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjgbs"]
 size = Vector2(9, 52.5)
