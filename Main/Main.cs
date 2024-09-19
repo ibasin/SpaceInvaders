@@ -1,17 +1,17 @@
+using System;
 using Godot;
 
 // ReSharper disable once CheckNamespace
 public partial class Main : Node
 {
-    #region Methods
-    // Called when the node enters the scene tree for the first time.
+    #region Overrides
     public override void _Ready()
 	{
+        Player = GetNode<Player>("Player");
+        ScreenSize = Player.GetViewportRect().Size;
         StartNewGame();
 	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+    public override void _Process(double delta)
 	{
 	}
 
@@ -27,10 +27,32 @@ public partial class Main : Node
         var y = screenSize.Y - playerSize.Y;
 
         player.Start(new Vector2(x, y));
+
+        GetNode<Timer>("EnemySpawnTimer").Start();
+    }
+    #endregion
+
+    #region Methods
+    public void GameOver()
+    {
+        GetNode<Timer>("EnemySpawnTimer").Stop();
+    }
+    public void OnEnemySpawnTimerTimeout()
+    {
+        var enemy = EnemyScene.Instantiate<Enemy>();
+
+        var enemySprite = enemy.GetNode<Sprite2D>("Sprite2D");
+        var enemySize = enemySprite.Texture.GetSize() * enemySprite.Transform.Scale;
+
+        enemy.Start(new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y));
+        AddChild(enemy);
     }
     #endregion
 
     #region Properties
+    public Vector2 ScreenSize { get; protected set; }
+    public Player Player { get; protected set; }
 
+    [Export] PackedScene EnemyScene { get; set; }
     #endregion
 }
