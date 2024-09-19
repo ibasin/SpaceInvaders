@@ -3,7 +3,7 @@ using Godot;
 // ReSharper disable once CheckNamespace
 public partial class Player : Area2D
 {
-	#region Methods
+	#region Overrides
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -14,15 +14,24 @@ public partial class Player : Area2D
 	public override void _Process(double delta)
 	{
 		Vector2 velocity = Vector2.Zero;
-		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 200;
-		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 200;
+		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 500;
+		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 500;
 
 		Position += velocity * (float)delta;
 		Position = new Vector2(Mathf.Clamp(Position.X, 0, ScreenSize.X), Position.Y);
 	}
-	#endregion
+    #endregion
 
-	#region Properties
-	public Vector2 ScreenSize { get; protected set; } 
+    #region Methods
+    public void Start(Vector2 position)
+    {
+        Position = position;
+        Show();
+        GetNode<CollisionShape2D>("CollisionShape2D").Disabled = false;
+    }
+    #endregion
+
+    #region Properties
+    public Vector2 ScreenSize { get; protected set; } 
 	#endregion
 }

@@ -10,10 +10,8 @@ size = Vector2(64, 72)
 script = ExtResource("1_q5o4d")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(617, 582)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_lip5h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(617, 582)
 shape = SubResource("RectangleShape2D_xglur")
