@@ -16,21 +16,21 @@ public partial class Player : Area2D
 		Vector2 velocity = Vector2.Zero;
 		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 500;
 		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 500;
-        if (Input.IsActionPressed("Shoot"))
+        if (Input.IsActionJustPressed("Shoot"))
         {
-            var missile = new Missile();
-            AddChild(missile);
+            var missileScene = MissileScene.Instantiate<Missile>();
 
             var playerSprite = GetNode<Sprite2D>("Sprite2D");
             var playerSize = playerSprite.Texture.GetSize() * playerSprite.Transform.Scale;
 
-            var missileSprite = GetNode<Sprite2D>("Sprite2D");
+            var missileSprite = missileScene.GetNode<Sprite2D>("Sprite2D");
             var missileSize = missileSprite.Texture.GetSize() * missileSprite.Transform.Scale;
-            
-            missile.Start(new Vector2(Position.X, Position.Y - playerSize.Y/2 - missileSize.Y/2));
+
+            missileScene.Position = new Vector2(Position.X, Position.Y - playerSize.Y / 2 - missileSize.Y / 2);
+            AddSibling(missileScene);
         }
 
-		Position += velocity * (float)delta;
+        Position += velocity * (float)delta;
 		Position = new Vector2(Mathf.Clamp(Position.X, 0, ScreenSize.X), Position.Y);
 	}
     #endregion
@@ -46,5 +46,6 @@ public partial class Player : Area2D
 
     #region Properties
     public Vector2 ScreenSize { get; protected set; } 
+    [Export] PackedScene MissileScene { get; set; }
 	#endregion
 }
