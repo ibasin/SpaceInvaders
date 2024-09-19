@@ -14,8 +14,8 @@ public partial class Player : Area2D
 	public override void _Process(double delta)
 	{
 		Vector2 velocity = Vector2.Zero;
-		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 100;
-		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 100;
+		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 200;
+		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 200;
 
 		Position += velocity * (float)delta;
 		Position = new Vector2(Mathf.Clamp(Position.X, 0, ScreenSize.X), Position.Y);
