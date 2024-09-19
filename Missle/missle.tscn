@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjgbs"]
 size = Vector2(9, 52.5)
 
-[node name="Area2D" type="Area2D"]
+[node name="MissleArea2D" type="Area2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(606, 391)
