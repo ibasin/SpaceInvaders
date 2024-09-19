@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bpmwfb2xswd2s"]
+
+[ext_resource type="Script" path="res://Missile/Missile.cs" id="1_68l7b"]
+[ext_resource type="Texture2D" uid="uid://dao0xyvm5jjjd" path="res://Missile/missile.png" id="2_xj712"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hjgbs"]
+size = Vector2(11, 52)
+
+[node name="MissileArea2D" type="Area2D"]
+script = ExtResource("1_68l7b")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.014, 0.014)
+texture = ExtResource("2_xj712")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hjgbs")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+rect = Rect2(-5, -26, 11, 52)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]

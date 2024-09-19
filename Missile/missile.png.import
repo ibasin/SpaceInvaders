@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dao0xyvm5jjjd"
-path="res://.godot/imported/missle.png-786cff4700d050e475c60587c02e8238.ctex"
+path="res://.godot/imported/missile.png-98ca5a58b0675795aa613d2906090ce7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Missle/missle.png"
-dest_files=["res://.godot/imported/missle.png-786cff4700d050e475c60587c02e8238.ctex"]
+source_file="res://Missile/missile.png"
+dest_files=["res://.godot/imported/missile.png-98ca5a58b0675795aa613d2906090ce7.ctex"]
 
 [params]
 
