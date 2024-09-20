@@ -27,6 +27,7 @@ public partial class Main : Node
         var y = screenSize.Y - playerSize.Y;
 
         player.Start(new Vector2(x, y));
+        CreateEnemy();
 
         GetNode<Timer>("EnemySpawnTimer").Start();
     }
@@ -39,12 +40,18 @@ public partial class Main : Node
     }
     public void OnEnemySpawnTimerTimeout()
     {
-        var enemy = EnemyScene.Instantiate<Enemy>();
+        CreateEnemy();
+    }
+
+    public void CreateEnemy()
+    {
+        var enemy = EnemyScene.Instantiate<Area2D>();
 
         var enemySprite = enemy.GetNode<Sprite2D>("Sprite2D");
         var enemySize = enemySprite.Texture.GetSize() * enemySprite.Transform.Scale;
 
-        enemy.Start(new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y));
+        //enemy.Start(new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y));
+        enemy.Position = new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y);
         AddChild(enemy);
     }
     #endregion

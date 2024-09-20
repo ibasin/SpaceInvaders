@@ -12,7 +12,7 @@ EnemyScene = ExtResource("2_aee6j")
 position = Vector2(175, 132)
 
 [node name="EnemySpawnTimer" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 15.0
 autostart = true
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="OnEnemySpawnTimerTimeout"]
