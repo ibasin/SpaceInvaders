@@ -13,7 +13,13 @@ public partial class Main : Node
 	}
     public override void _Process(double delta)
 	{
-	}
+        EnemySpawnCooldown -= delta;
+        if (EnemySpawnCooldown <= 0)
+        {
+            CreateEnemy();
+            EnemySpawnCooldown = 5;
+        }
+    }
 
     public void StartNewGame()
     {
@@ -27,22 +33,12 @@ public partial class Main : Node
         var y = screenSize.Y - playerSize.Y;
 
         player.Start(new Vector2(x, y));
-        CreateEnemy();
 
-        GetNode<Timer>("EnemySpawnTimer").Start();
+        EnemySpawnCooldown = 3 - EnemyCounter*0.01;
     }
     #endregion
 
     #region Methods
-    public void GameOver()
-    {
-        GetNode<Timer>("EnemySpawnTimer").Stop();
-    }
-    public void OnEnemySpawnTimerTimeout()
-    {
-        CreateEnemy();
-    }
-
     public void CreateEnemy()
     {
         var enemy = EnemyScene.Instantiate<Area2D>();
@@ -59,6 +55,8 @@ public partial class Main : Node
     #region Properties
     public Vector2 ScreenSize { get; protected set; }
     public Player Player { get; protected set; }
+    public double EnemySpawnCooldown {get; protected set; }
+    public int EnemyCounter { get; protected set; }
 
     [Export] PackedScene EnemyScene { get; set; }
     #endregion

@@ -31,7 +31,7 @@ public partial class Missile : Area2D
         else
         {
             Direction = Vector2.Down;
-            RotationDegrees += MathF.PI;
+            Rotation += MathF.PI;
         }
     }
     #endregion

@@ -10,10 +10,12 @@ public partial class Player : Area2D
 	}
     public override void _Process(double delta)
 	{
-		Vector2 velocity = Vector2.Zero;
+		ShootingCooldown -= delta;
+        
+        Vector2 velocity = Vector2.Zero;
 		if (Input.IsActionPressed("MoveRight")) velocity = Vector2.Right * 500;
 		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 500;
-        if (Input.IsActionJustPressed("Shoot"))
+        if (Input.IsActionJustPressed("Shoot") && ShootingCooldown <= 0)
         {
             var missile = MissileScene.Instantiate<Missile>();
 
@@ -25,6 +27,8 @@ public partial class Player : Area2D
 
             missile.Start(new Vector2(Position.X, Position.Y - playerSize.Y / 2 - missileSize.Y / 2));
             AddSibling(missile);
+
+            ShootingCooldown = 1;
         }
 
         Position += velocity * (float)delta;
@@ -42,6 +46,8 @@ public partial class Player : Area2D
     #endregion
 
     #region Properties
+    public double ShootingCooldown { get; protected set; }
+    
     public Vector2 ScreenSize { get; protected set; } 
     [Export] PackedScene MissileScene { get; set; }
 	#endregion

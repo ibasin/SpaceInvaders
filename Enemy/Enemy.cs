@@ -12,13 +12,30 @@ public partial class Enemy : Area2D
 
     public override void _Process(double delta)
     {
+        ShootingCooldown -= delta;
+        if (ShootingCooldown <= 0 && Random.Shared.NextSingle() < 0.2 * delta)
+        {
+            var missile = MissileScene.Instantiate<Missile>();
+
+            var enemySprite = GetNode<Sprite2D>("Sprite2D");
+            var enemySize = enemySprite.Texture.GetSize() * enemySprite.Transform.Scale;
+
+            var missileSprite = missile.GetNode<Sprite2D>("Sprite2D");
+            var missileSize = missileSprite.Texture.GetSize() * missileSprite.Transform.Scale;
+
+            missile.Start(new Vector2(Position.X, Position.Y + enemySize.Y / 2 + missileSize.Y / 2), false);
+            AddSibling(missile);
+
+            ShootingCooldown = 1;
+        }
+
         ActionCooldown -= delta;
         if (ActionCooldown <= 0)
         {
             var directionAngle = Random.Shared.NextSingle() * MathF.PI + 1.5f * MathF.PI;
-            Velocity = new Vector2(MathF.Sin(directionAngle), MathF.Cos(directionAngle)) * 100;
+            Velocity = new Vector2(MathF.Sin(directionAngle), MathF.Cos(directionAngle)) * (Random.Shared.NextSingle()*50 + 75);
 
-            ActionCooldown = 0.75;
+            ActionCooldown = Random.Shared.NextDouble() * 0.5 + 0.5;
         }
 
         Position += Velocity * (float)delta;
@@ -31,11 +48,18 @@ public partial class Enemy : Area2D
     {
         Position = position;
     }
+    public void OnScreenExited()
+    {
+        QueueFree();
+    }
     #endregion
 
     #region Properties
-    public double ActionCooldown { get; set; }
+    public double ActionCooldown { get; protected set; }
+    public double ShootingCooldown { get; protected set; }
     public Vector2 ScreenSize { get; protected set; }
     public Vector2 Velocity { get; protected set; }
+
+    [Export] PackedScene MissileScene { get; set; }
     #endregion
 }
