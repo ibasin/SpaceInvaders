@@ -26,10 +26,16 @@ public partial class Main : Node
     #region Methods
     public void PlayExplosionSound()
     {
-        GetNode<AudioStreamPlayer>("Explosion").Play();
+        GetNode<AudioStreamPlayer>("ExplosionSound").Play();
+    }
+    public void PlayLaunchSequenceSound()
+    {
+        GetNode<AudioStreamPlayer>("LaunchSequenceSound").Play();
     }
     public void StartNewGame()
     {
+        PlayLaunchSequenceSound();
+        
         var player = GetNode<Player>("Player");
         player.Visible = true;
         GameFinished = false;

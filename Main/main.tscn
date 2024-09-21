@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://b66d7mmxkf1j1"]
+[gd_scene load_steps=7 format=3 uid="uid://b66d7mmxkf1j1"]
 
 [ext_resource type="PackedScene" uid="uid://beyoyx31gfkdm" path="res://Player/player.tscn" id="1_aackj"]
 [ext_resource type="Script" path="res://Main/Main.cs" id="1_yhmgl"]
 [ext_resource type="PackedScene" uid="uid://yt704yln788l" path="res://Enemy/enemy.tscn" id="2_aee6j"]
 [ext_resource type="PackedScene" uid="uid://dovib1rugo1am" path="res://HUD/HUD.tscn" id="4_o1wp0"]
 [ext_resource type="AudioStream" uid="uid://imthm7dpdsr0" path="res://Assets/explosion.mp3" id="5_ktxql"]
+[ext_resource type="AudioStream" uid="uid://c844jjn8m5cd7" path="res://Assets/launch-sequence.mp3" id="6_l41v7"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_yhmgl")
@@ -15,5 +16,8 @@ position = Vector2(175, 132)
 
 [node name="HUD" parent="." instance=ExtResource("4_o1wp0")]
 
-[node name="Explosion" type="AudioStreamPlayer" parent="."]
+[node name="ExplosionSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_ktxql")
+
+[node name="LaunchSequenceSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_l41v7")
