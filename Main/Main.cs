@@ -56,7 +56,9 @@ public partial class Main : Node
     public void StartNewGame()
     {
         DeleteAllEnemies();
+        EnemyCounter = 0;
         
+
         PlayLaunchSequenceSound();
         
         var player = GetNode<Player>("Player");
@@ -73,7 +75,7 @@ public partial class Main : Node
 
         player.Start(new Vector2(x, y));
 
-        EnemySpawnCooldown = 3 - EnemyCounter * 0.01;
+        EnemySpawnCooldown = 3 - EnemyCounter * 0.05;
     }
     public void DeleteAllEnemies()
     {

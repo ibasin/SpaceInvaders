@@ -25,7 +25,9 @@ public partial class HUD : CanvasLayer
     {
         var messageLabel = GetNode<Label>("Message");
         messageLabel.Text = "";
+        
         ScoreVisible = true;
+        EnemiesKilled = 0;
     }
     #endregion
 
