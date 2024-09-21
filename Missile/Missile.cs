@@ -21,6 +21,12 @@ public partial class Missile : Area2D
     {
         QueueFree();
     }
+    public void OnAreaEntered(Area2D other)
+    {
+        QueueFree();
+        other.QueueFree();
+        if (other is Enemy && !other.IsQueuedForDeletion()) Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
+    }
     public void Start(Vector2 position, bool isGoingUp = true)
     {
         Position = position;

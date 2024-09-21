@@ -23,7 +23,7 @@ public partial class Enemy : Area2D
             var missileSprite = missile.GetNode<Sprite2D>("Sprite2D");
             var missileSize = missileSprite.Texture.GetSize() * missileSprite.Transform.Scale;
 
-            missile.Start(new Vector2(Position.X, Position.Y + enemySize.Y / 2 + missileSize.Y / 2), false);
+            missile.Start(new Vector2(Position.X, Position.Y + enemySize.Y/2 + missileSize.Y/2 + 10), false);
             AddSibling(missile);
 
             ShootingCooldown = 1;

@@ -44,7 +44,6 @@ public partial class Main : Node
     {
         GetNode<Player>("Player").Visible = false;
         GetNode<HUD>("HUD").ShowGameOverMessage();
-
     }
     public void CreateEnemy()
     {
