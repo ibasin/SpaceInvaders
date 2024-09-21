@@ -53,6 +53,17 @@ public partial class Enemy : Area2D
         QueueFree();
         Main.Current.FinishGame();
     }
+    public void OnAreaEntered(Area2D other)
+    {
+        QueueFree();
+        Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
+        if (!other.IsQueuedForDeletion())
+        {
+            if (other is Enemy) Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
+            if (other is Player) Main.Current.FinishGame();
+            other.QueueFree();
+        }
+    }
     #endregion
 
     #region Properties

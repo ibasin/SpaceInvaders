@@ -25,4 +25,5 @@ position = Vector2(0, -2.55555)
 scale = Vector2(1.05128, 1.01389)
 rect = Rect2(-39, -32, 78, 72)
 
+[connection signal="area_entered" from="." to="." method="OnAreaEntered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnScreenExited"]

@@ -18,7 +18,7 @@ public partial class Main : Node
         if (EnemySpawnCooldown <= 0)
         {
             CreateEnemy();
-            EnemySpawnCooldown = 5;
+            EnemySpawnCooldown = 3.5;
         }
     }
     #endregion
