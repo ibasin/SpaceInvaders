@@ -51,7 +51,7 @@ public partial class Enemy : Area2D
     public void OnScreenExited()
     {
         QueueFree();
-        Main.Current.GetNode<HUD>("HUD").ShowGameOverMessage();
+        Main.Current.FinishGame();
     }
     #endregion
 

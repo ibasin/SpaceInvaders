@@ -21,10 +21,13 @@ public partial class Main : Node
             EnemySpawnCooldown = 5;
         }
     }
+    #endregion
 
+    #region Methods
     public void StartNewGame()
     {
         var player = GetNode<Player>("Player");
+        player.Visible = true;
 
         var screenSize = player.GetViewportRect().Size;
         var playerSprite = player.GetNode<Sprite2D>("Sprite2D");
@@ -35,11 +38,14 @@ public partial class Main : Node
 
         player.Start(new Vector2(x, y));
 
-        EnemySpawnCooldown = 3 - EnemyCounter*0.01;
+        EnemySpawnCooldown = 3 - EnemyCounter * 0.01;
     }
-    #endregion
+    public void FinishGame()
+    {
+        GetNode<Player>("Player").Visible = false;
+        GetNode<HUD>("HUD").ShowGameOverMessage();
 
-    #region Methods
+    }
     public void CreateEnemy()
     {
         var enemy = EnemyScene.Instantiate<Enemy>();
