@@ -41,13 +41,10 @@ public partial class Main : Node
     #region Methods
     public void CreateEnemy()
     {
-        var enemy = EnemyScene.Instantiate<Area2D>();
-
+        var enemy = EnemyScene.Instantiate<Enemy>();
         var enemySprite = enemy.GetNode<Sprite2D>("Sprite2D");
         var enemySize = enemySprite.Texture.GetSize() * enemySprite.Transform.Scale;
-
-        //enemy.Start(new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y));
-        enemy.Position = new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y);
+        enemy.Start(new Vector2(Random.Shared.NextSingle() * ScreenSize.X, enemySize.Y));
         AddChild(enemy);
     }
     #endregion
