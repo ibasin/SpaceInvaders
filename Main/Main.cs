@@ -7,6 +7,7 @@ public partial class Main : Node
     #region Overrides
     public override void _Ready()
 	{
+        Current = this;
         Player = GetNode<Player>("Player");
         ScreenSize = Player.GetViewportRect().Size;
         StartNewGame();
@@ -50,6 +51,9 @@ public partial class Main : Node
     #endregion
 
     #region Properties
+
+    public static Main Current { get; protected set; }
+
     public Vector2 ScreenSize { get; protected set; }
     public Player Player { get; protected set; }
     public double EnemySpawnCooldown {get; protected set; }

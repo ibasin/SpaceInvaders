@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://dovib1rugo1am"]
+
+[ext_resource type="Script" path="res://HUD/HUD.cs" id="1_uy40k"]
+
+[node name="HUDCanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_uy40k")
+
+[node name="Score" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 20
+
+[node name="Message" type="Label" parent="."]
+offset_left = 543.0
+offset_top = 354.0
+offset_right = 583.0
+offset_bottom = 377.0
