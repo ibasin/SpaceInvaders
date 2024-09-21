@@ -19,10 +19,28 @@ public partial class HUD : CanvasLayer
     {
         var messageLabel = GetNode<Label>("Message");
         messageLabel.Text = $"Game Over. You killed {EnemiesKilled} enemies!";
+        ScoreVisible = false;
+    }
+    public void ResetGameOverMessage()
+    {
+        var messageLabel = GetNode<Label>("Message");
+        messageLabel.Text = "";
+        ScoreVisible = true;
     }
     #endregion
 
     #region Properties
+    public bool ScoreVisible
+    {
+        get
+        {
+            return GetNode<Label>("Score").Visible;
+        }
+        set
+        {
+            GetNode<Label>("Score").Visible = value;
+        }
+    }
     public int EnemiesKilled { get; set; }
     #endregion
 }

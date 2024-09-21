@@ -28,6 +28,8 @@ public partial class Main : Node
     {
         var player = GetNode<Player>("Player");
         player.Visible = true;
+        GameFinished = false;
+        GetNode<HUD>("HUD").ResetGameOverMessage();
 
         var screenSize = player.GetViewportRect().Size;
         var playerSprite = player.GetNode<Sprite2D>("Sprite2D");
@@ -42,8 +44,12 @@ public partial class Main : Node
     }
     public void FinishGame()
     {
-        GetNode<Player>("Player").Visible = false;
-        GetNode<HUD>("HUD").ShowGameOverMessage();
+        if (!GameFinished)
+        {
+            GameFinished = true;
+            GetNode<Player>("Player").Visible = false;
+            GetNode<HUD>("HUD").ShowGameOverMessage();
+        }
     }
     public void CreateEnemy()
     {
@@ -56,8 +62,8 @@ public partial class Main : Node
     #endregion
 
     #region Properties
-
     public static Main Current { get; protected set; }
+    public bool GameFinished { get; protected set; }
 
     public Vector2 ScreenSize { get; protected set; }
     public Player Player { get; protected set; }
