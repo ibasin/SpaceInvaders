@@ -55,6 +55,8 @@ public partial class Enemy : Area2D
     }
     public void OnAreaEntered(Area2D other)
     {
+        Main.Current.PlayExplosionSound();
+
         QueueFree();
         Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
         if (!other.IsQueuedForDeletion())

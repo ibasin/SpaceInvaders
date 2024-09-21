@@ -23,14 +23,8 @@ public partial class Missile : Area2D
     }
     public void OnAreaEntered(Area2D other)
     {
-        var explosionSound = new AudioStreamPlayer();
-        var stream = GD.Load<AudioStream>("res://Assets/explosion.wav");
-        explosionSound.Stream = stream;
-        explosionSound.VolumeDb = 1;
-        explosionSound.PitchScale = 1;
-        Main.Current.AddChild(explosionSound);
-        explosionSound.Play();
-        
+        Main.Current.PlayExplosionSound();
+
         QueueFree();
         if (!other.IsQueuedForDeletion())
         {

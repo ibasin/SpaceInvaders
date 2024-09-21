@@ -24,6 +24,10 @@ public partial class Main : Node
     #endregion
 
     #region Methods
+    public void PlayExplosionSound()
+    {
+        GetNode<AudioStreamPlayer>("Explosion").Play();
+    }
     public void StartNewGame()
     {
         var player = GetNode<Player>("Player");
