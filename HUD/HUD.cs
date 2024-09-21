@@ -15,7 +15,11 @@ public partial class HUD : CanvasLayer
     #endregion
 
     #region Methods
-    
+    public void ShowGameOverMessage()
+    {
+        var messageLabel = GetNode<Label>("Message");
+        messageLabel.Text = $"Game Over. You killed {EnemiesKilled} enemies!";
+    }
     #endregion
 
     #region Properties
