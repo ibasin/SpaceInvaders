@@ -15,6 +15,8 @@ public partial class Enemy : Area2D
         ShootingCooldown -= delta;
         if (ShootingCooldown <= 0 && Random.Shared.NextSingle() < 0.2 * delta)
         {
+            Main.Current.PlayMissileLaunchSound();
+
             var missile = MissileScene.Instantiate<Missile>();
 
             var enemySprite = GetNode<Sprite2D>("Sprite2D");
@@ -61,9 +63,19 @@ public partial class Enemy : Area2D
         Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
         if (!other.IsQueuedForDeletion())
         {
-            if (other is Enemy) Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
-            if (other is Player) Main.Current.FinishGame();
-            other.QueueFree();
+            if (other is Enemy)
+            {
+                Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
+                other.QueueFree();
+            }
+            else if (other is Player)
+            {
+                Main.Current.FinishGame();
+            }
+            else
+            {
+                other.QueueFree();
+            }
         }
     }
     #endregion

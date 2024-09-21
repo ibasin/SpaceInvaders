@@ -17,6 +17,8 @@ public partial class Player : Area2D
 		if (Input.IsActionPressed("MoveLeft")) velocity = Vector2.Left * 500;
         if (Input.IsActionJustPressed("Shoot") && ShootingCooldown <= 0)
         {
+            Main.Current.PlayMissileLaunchSound();
+            
             var missile = MissileScene.Instantiate<Missile>();
 
             var playerSprite = GetNode<Sprite2D>("Sprite2D");

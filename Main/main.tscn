@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://b66d7mmxkf1j1"]
+[gd_scene load_steps=10 format=3 uid="uid://b66d7mmxkf1j1"]
 
 [ext_resource type="PackedScene" uid="uid://beyoyx31gfkdm" path="res://Player/player.tscn" id="1_aackj"]
 [ext_resource type="Script" path="res://Main/Main.cs" id="1_yhmgl"]
@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://dovib1rugo1am" path="res://HUD/HUD.tscn" id="4_o1wp0"]
 [ext_resource type="AudioStream" uid="uid://imthm7dpdsr0" path="res://Assets/explosion.mp3" id="5_ktxql"]
 [ext_resource type="AudioStream" uid="uid://c844jjn8m5cd7" path="res://Assets/launch-sequence.mp3" id="6_l41v7"]
+[ext_resource type="AudioStream" uid="uid://u580ioieb30e" path="res://Assets/missile-explosion.mp3" id="7_ms65x"]
+[ext_resource type="AudioStream" uid="uid://b4k8ca2lly5op" path="res://Assets/missile-launch.mp3" id="8_fr8yb"]
+[ext_resource type="AudioStream" uid="uid://b8s57rnce2vmf" path="res://Assets/failure.mp3" id="9_cgycv"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_yhmgl")
@@ -21,3 +24,12 @@ stream = ExtResource("5_ktxql")
 
 [node name="LaunchSequenceSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("6_l41v7")
+
+[node name="MissileExplosionSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ms65x")
+
+[node name="MissileLaunchSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_fr8yb")
+
+[node name="FailureSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_cgycv")

@@ -18,7 +18,7 @@ public partial class HUD : CanvasLayer
     public void ShowGameOverMessage()
     {
         var messageLabel = GetNode<Label>("Message");
-        messageLabel.Text = $"Game Over. You killed {EnemiesKilled} enemies!";
+        messageLabel.Text = $"Game Over. You killed {EnemiesKilled} enemies!\nPress R to Restart the game.";
         ScoreVisible = false;
     }
     public void ResetGameOverMessage()
