@@ -68,7 +68,7 @@ public partial class Enemy : Area2D
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }
-            else if (other is Player)
+            else if (other is Player && other.Visible)
             {
                 Main.Current.FinishGame();
             }
