@@ -26,7 +26,7 @@ public partial class Missile : Area2D
         Main.Current.PlayMissileExplosionSound();
 
         QueueFree();
-        if (!other.IsQueuedForDeletion())
+        //if (!other.IsQueuedForDeletion())
         {
             if (other is Enemy)
             {
