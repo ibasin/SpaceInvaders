@@ -52,4 +52,4 @@ Restart={
 
 [rendering]
 
-environment/defaults/default_clear_color=Color(0, 0, 0, 0)
+environment/defaults/default_clear_color=Color(0.0470588, 0.0470588, 0.0470588, 1)

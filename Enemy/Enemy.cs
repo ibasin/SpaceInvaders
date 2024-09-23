@@ -61,19 +61,23 @@ public partial class Enemy : Area2D
 
         QueueFree();
         Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
+
         if (!other.IsQueuedForDeletion())
         {
             if (other is Enemy)
             {
+                Main.Current.PlayExplodeAnimationAtLocation((Position + other.Position)/2);
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }
             else if (other is Player && other.Visible)
             {
+                Main.Current.PlayExplodeAnimationAtLocation((Position + other.Position) / 2);
                 Main.Current.FinishGame();
             }
             else
             {
+                Main.Current.PlayExplodeAnimationAtLocation(Position); //if we collided with a missile, we explode
                 other.QueueFree();
             }
         }

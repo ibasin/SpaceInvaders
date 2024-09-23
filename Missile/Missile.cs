@@ -26,11 +26,11 @@ public partial class Missile : Area2D
         Main.Current.PlayMissileExplosionSound();
 
         QueueFree();
-        //if (!other.IsQueuedForDeletion())
+        if (!other.IsQueuedForDeletion())
         {
+            Main.Current.PlayExplodeAnimationAtLocation(other.Position);
             if (other is Enemy)
             {
-                Main.Current.PlayExplodeAnimationAtLocation(other.Position);
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }

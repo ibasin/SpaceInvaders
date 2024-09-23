@@ -24,6 +24,6 @@ public partial class Explosion : Area2D
     #endregion
 
     #region Properties
-    public double ExplosionCooldown { get; protected set; } = 2;
+    public double ExplosionCooldown { get; protected set; } = 1;
     #endregion
 }
