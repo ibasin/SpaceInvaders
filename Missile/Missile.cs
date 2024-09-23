@@ -30,6 +30,7 @@ public partial class Missile : Area2D
         {
             if (other is Enemy)
             {
+                Main.Current.PlayExplodeAnimationAtLocation(other.Position);
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }

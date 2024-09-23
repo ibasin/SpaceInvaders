@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://b66d7mmxkf1j1"]
+[gd_scene load_steps=11 format=3 uid="uid://b66d7mmxkf1j1"]
 
 [ext_resource type="PackedScene" uid="uid://beyoyx31gfkdm" path="res://Player/player.tscn" id="1_aackj"]
 [ext_resource type="Script" path="res://Main/Main.cs" id="1_yhmgl"]
 [ext_resource type="PackedScene" uid="uid://yt704yln788l" path="res://Enemy/enemy.tscn" id="2_aee6j"]
+[ext_resource type="PackedScene" uid="uid://dhqm2vp8uvd3p" path="res://Explosion/Explosion.tscn" id="3_g8avi"]
 [ext_resource type="PackedScene" uid="uid://dovib1rugo1am" path="res://HUD/HUD.tscn" id="4_o1wp0"]
 [ext_resource type="AudioStream" uid="uid://imthm7dpdsr0" path="res://Assets/explosion.mp3" id="5_ktxql"]
 [ext_resource type="AudioStream" uid="uid://c844jjn8m5cd7" path="res://Assets/launch-sequence.mp3" id="6_l41v7"]
@@ -13,6 +14,7 @@
 [node name="Main" type="Node"]
 script = ExtResource("1_yhmgl")
 EnemyScene = ExtResource("2_aee6j")
+ExplosionAnimationScene = ExtResource("3_g8avi")
 
 [node name="Player" parent="." instance=ExtResource("1_aackj")]
 position = Vector2(175, 132)

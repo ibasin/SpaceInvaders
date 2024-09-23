@@ -23,16 +23,19 @@ public partial class Main : Node
 
         if (GameFinished)
         {
-            if (Input.IsActionJustPressed("Restart"))
-            {
-                StartNewGame();
-            }
+            if (Input.IsActionJustPressed("Restart")) StartNewGame();
         }
 
     }
     #endregion
 
     #region Methods
+    public void PlayExplodeAnimationAtLocation(Vector2 location)
+    {
+        var explosion = ExplosionAnimationScene.Instantiate<Explosion>();
+        explosion.Start(location);
+        AddChild(explosion);
+    }
     public void PlayFailureSound()
     {
         GetNode<AudioStreamPlayer>("FailureSound").Play();
@@ -58,7 +61,6 @@ public partial class Main : Node
         DeleteAllEnemies();
         EnemyCounter = 0;
         
-
         PlayLaunchSequenceSound();
         
         var player = GetNode<Player>("Player");
@@ -115,5 +117,6 @@ public partial class Main : Node
     public int EnemyCounter { get; protected set; }
 
     [Export] PackedScene EnemyScene { get; set; }
+    [Export] PackedScene ExplosionAnimationScene { get; set; }
     #endregion
 }
