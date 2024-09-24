@@ -57,8 +57,6 @@ public partial class Enemy : Area2D
     }
     public void OnAreaEntered(Area2D other)
     {
-        Main.Current.PlayExplosionSound();
-
         QueueFree();
         Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
 
@@ -67,17 +65,23 @@ public partial class Enemy : Area2D
             if (other is Enemy)
             {
                 Main.Current.PlayExplodeAnimationAtLocation((Position + other.Position)/2);
+                Main.Current.PlayExplosionSound();
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }
-            else if (other is Player && other.Visible)
+            else if (other is Player)
             {
-                Main.Current.PlayExplodeAnimationAtLocation((Position + other.Position) / 2);
-                Main.Current.FinishGame();
+                if (other.Visible)
+                {
+                    Main.Current.PlayExplodeAnimationAtLocation(other.Position);
+                    Main.Current.PlayMissileExplosionSound();
+                    Main.Current.FinishGame();
+                }
             }
             else
             {
                 Main.Current.PlayExplodeAnimationAtLocation(Position); //if we collided with a missile, we explode
+                Main.Current.PlayExplosionSound();
                 other.QueueFree();
             }
         }

@@ -23,23 +23,29 @@ public partial class Missile : Area2D
     }
     public void OnAreaEntered(Area2D other)
     {
-        Main.Current.PlayMissileExplosionSound();
-
         QueueFree();
         if (!other.IsQueuedForDeletion())
         {
-            Main.Current.PlayExplodeAnimationAtLocation(other.Position);
             if (other is Enemy)
             {
+                Main.Current.PlayExplodeAnimationAtLocation(other.Position);
+                Main.Current.PlayMissileExplosionSound();
                 Main.Current.GetNode<HUD>("HUD").EnemiesKilled++;
                 other.QueueFree();
             }
-            else if (other is Player && other.Visible)
+            else if (other is Player)
             {
-                Main.Current.FinishGame();
+                if (other.Visible)
+                {
+                    Main.Current.PlayExplodeAnimationAtLocation(other.Position);
+                    Main.Current.PlayMissileExplosionSound();
+                    Main.Current.FinishGame();
+                }
             }
             else
             {
+                Main.Current.PlayExplodeAnimationAtLocation(other.Position);
+                Main.Current.PlayMissileExplosionSound();
                 other.QueueFree();
             }
         }
