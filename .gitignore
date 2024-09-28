@@ -2,4 +2,7 @@
 .godot/
 /android/
 .vs
+data_*/
+*.exe
+*.pck
 
