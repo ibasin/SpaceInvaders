@@ -4,6 +4,6 @@
     <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
   </PropertyGroup>
   <PropertyGroup>
-    <ActiveDebugProfile>RunFromVS</ActiveDebugProfile>
+    <ActiveDebugProfile>SpaceInvadersVS</ActiveDebugProfile>
   </PropertyGroup>
 </Project>
