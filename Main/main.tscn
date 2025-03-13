@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://b66d7mmxkf1j1"]
 
 [ext_resource type="PackedScene" uid="uid://beyoyx31gfkdm" path="res://Player/player.tscn" id="1_aackj"]
-[ext_resource type="Script" path="res://Main/Main.cs" id="1_yhmgl"]
+[ext_resource type="Script" uid="uid://di0yjpko1k6yn" path="res://Main/Main.cs" id="1_yhmgl"]
 [ext_resource type="PackedScene" uid="uid://yt704yln788l" path="res://Enemy/enemy.tscn" id="2_aee6j"]
 [ext_resource type="PackedScene" uid="uid://dhqm2vp8uvd3p" path="res://Explosion/Explosion.tscn" id="3_g8avi"]
 [ext_resource type="PackedScene" uid="uid://dovib1rugo1am" path="res://HUD/HUD.tscn" id="4_o1wp0"]

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dovib1rugo1am"]
 
-[ext_resource type="Script" path="res://HUD/HUD.cs" id="1_uy40k"]
+[ext_resource type="Script" uid="uid://ceqwteogi4fpi" path="res://HUD/HUD.cs" id="1_uy40k"]
 
 [node name="HUDCanvasLayer" type="CanvasLayer"]
 script = ExtResource("1_uy40k")

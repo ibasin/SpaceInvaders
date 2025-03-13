@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://bpmwfb2xswd2s"]
 
-[ext_resource type="Script" path="res://Missile/Missile.cs" id="1_68l7b"]
+[ext_resource type="Script" uid="uid://hbfbdyk6wa53" path="res://Missile/Missile.cs" id="1_68l7b"]
 [ext_resource type="Texture2D" uid="uid://dao0xyvm5jjjd" path="res://Missile/missile.png" id="2_xj712"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hjgbs"]
