@@ -19,9 +19,7 @@ config/icon="res://Player/player.png"
 
 [display]
 
-window/size/viewport_width=1500
-window/size/viewport_height=1000
-window/size/resizable=false
+window/size/mode=2
 
 [dotnet]
 

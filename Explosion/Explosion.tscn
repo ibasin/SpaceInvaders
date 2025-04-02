@@ -1,45 +1,45 @@
 [gd_scene load_steps=9 format=3 uid="uid://dhqm2vp8uvd3p"]
 
 [ext_resource type="Script" uid="uid://cchxbt6oqh12t" path="res://Explosion/Explosion.cs" id="1_mb8yw"]
-[ext_resource type="Texture2D" uid="uid://ll1yhuyur0ng" path="res://Assets/explosion.jpg" id="1_smb6k"]
+[ext_resource type="Texture2D" uid="uid://cpys8s4ug20wm" path="res://Assets/explosion.png" id="2_snjkg"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_yuxp1"]
-atlas = ExtResource("1_smb6k")
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wlyo"]
+atlas = ExtResource("2_snjkg")
 region = Rect2(0, 0, 106, 120)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nu21j"]
-atlas = ExtResource("1_smb6k")
+[sub_resource type="AtlasTexture" id="AtlasTexture_w005w"]
+atlas = ExtResource("2_snjkg")
 region = Rect2(106, 0, 106, 120)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fo3xn"]
-atlas = ExtResource("1_smb6k")
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqhix"]
+atlas = ExtResource("2_snjkg")
 region = Rect2(212, 0, 106, 120)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_r3qvw"]
-atlas = ExtResource("1_smb6k")
+[sub_resource type="AtlasTexture" id="AtlasTexture_n7wg1"]
+atlas = ExtResource("2_snjkg")
 region = Rect2(318, 0, 106, 120)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1cuva"]
-atlas = ExtResource("1_smb6k")
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlvlm"]
+atlas = ExtResource("2_snjkg")
 region = Rect2(424, 0, 106, 120)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_6yic7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_yuxp1")
+"texture": SubResource("AtlasTexture_3wlyo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nu21j")
+"texture": SubResource("AtlasTexture_w005w")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fo3xn")
+"texture": SubResource("AtlasTexture_fqhix")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_r3qvw")
+"texture": SubResource("AtlasTexture_n7wg1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1cuva")
+"texture": SubResource("AtlasTexture_hlvlm")
 }],
 "loop": false,
 "name": &"default",
@@ -51,5 +51,3 @@ script = ExtResource("1_mb8yw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_6yic7")
-frame = 4
-frame_progress = 1.0
