@@ -9,8 +9,7 @@ public partial class Explosion : Area2D
 	}
     public override void _Process(double delta)
 	{
-        ExplosionCooldown -= delta;
-        if (ExplosionCooldown <= 0 ) QueueFree();
+        if (!Animation.IsPlaying()) QueueFree();
 	}
     #endregion
 
@@ -18,12 +17,11 @@ public partial class Explosion : Area2D
     public void Start(Vector2 location)
     {
         Position = location;
-        var animation = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-        animation.Play();
+        Animation = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        Animation.Play();
     }
     #endregion
-
     #region Properties
-    public double ExplosionCooldown { get; protected set; } = 1;
+    public AnimatedSprite2D Animation { get; protected set; }
     #endregion
 }
